@@ -1,0 +1,53 @@
+{
+  "logo": "D:\\Wallpaper\\Mobile\\favicon.png",
+  "format": "auto",
+  "padding": {
+    "top": "auto",
+    "left": "auto",
+    "right": "auto"
+  },
+  "text_valign": "center",
+  "max_width_pct": 0.38,
+  "max_height_pct": 0.72,
+  "min_text_cols": 54,
+  "adaptive_modules": true,
+  "auto_stack": true,
+  "disable_linewrap": true,
+  "modules_priority": [
+    "Title",
+    "Separator",
+    "OS",
+    "Host",
+    "Kernel",
+    "Uptime",
+    "Shell",
+    "Terminal",
+    "CPU",
+    "GPU",
+    "Memory",
+    "Disk",
+    "Display",
+    "WM",
+    "Theme",
+    "Icons",
+    "Font",
+    "TerminalFont",
+    "Packages",
+    "DE",
+    "Swap",
+    "Battery",
+    "PowerAdapter",
+    "LocalIp",
+    "Locale",
+    "Break",
+    "Colors"
+  ],
+  "dither": "diffusion",
+  "work": 9,
+  "threshold": 0.5,
+  "chafa_args": [],
+  "fastfetch": {
+    "config": null,
+    "extra_args": []
+  }
+}
