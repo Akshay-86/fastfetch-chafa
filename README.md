@@ -36,7 +36,7 @@ sudo pacman -S fastfetch chafa python
 
 ### Step 2: Install `fastfetch-chafa`
 ```powershell
-git clone https://github.com/<your-username>/fastfetch-chafa.git
+git clone https://github.com/akshay-86/fastfetch-chafa.git
 cd fastfetch-chafa
 pip install -e .
 ```
@@ -59,8 +59,9 @@ Run **this single command** so typing `fastfetch` (or `ffetch`) automatically ru
 
 **On Windows (PowerShell):**
 ```powershell
-if (!(Test-Path $PROFILE)) { New-Item -ItemType File -Path $PROFILE -Force | Out-Null }; if (-not (Select-String -Path $PROFILE -Pattern 'fastfetch_chafa' -Quiet)) { Add-Content $PROFILE "`nfunction ffetch { python -m fastfetch_chafa @args }`nfunction fastfetch { python -m fastfetch_chafa @args }" }; . $PROFILE
+if ((Get-ExecutionPolicy) -in 'Restricted','AllSigned') { Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser -Force }; if (!(Test-Path $PROFILE)) { New-Item -ItemType File -Path $PROFILE -Force | Out-Null }; if (-not (Select-String -Path $PROFILE -Pattern 'fastfetch_chafa' -Quiet)) { Add-Content $PROFILE "`nfunction ffetch { python -m fastfetch_chafa @args }`nfunction fastfetch { python -m fastfetch_chafa @args }" }; . $PROFILE
 ```
+*(Note: Fresh Windows installs block PowerShell profile scripts by default, so this automatically sets `RemoteSigned` for your current user without needing Admin rights.)*
 
 **On Arch Linux / Bash (or replace `~/.bashrc` with `~/.zshrc` for Zsh):**
 ```bash
@@ -68,6 +69,24 @@ grep -q 'alias fastfetch=' ~/.bashrc 2>/dev/null || echo 'alias fastfetch="ffetc
 ```
 
 **Done!** Just type `fastfetch` — resize your terminal (fullscreen, medium, narrow) and run `fastfetch` again to watch the logo, gaps, centering, and modules adapt automatically.
+
+---
+
+### Step 5: Auto-Run `fastfetch` Every Time You Open a Terminal *(Optional)*
+
+Want it to greet you automatically on every new terminal tab/window? Run this single command after Step 4:
+
+**On Windows (PowerShell):**
+```powershell
+if (-not (Select-String -Path $PROFILE -Pattern '^\s*fastfetch\s*$' -Quiet)) { Add-Content $PROFILE "`nfastfetch" }
+```
+
+**On Arch Linux / Bash (or replace `~/.bashrc` with `~/.zshrc` for Zsh):**
+```bash
+grep -qx 'fastfetch' ~/.bashrc 2>/dev/null || echo 'fastfetch' >> ~/.bashrc
+```
+
+Open a new terminal tab and your transparent Fastfetch logo will appear automatically!
 
 ---
 
@@ -160,6 +179,7 @@ python -m fastfetch_chafa --ff-format symbols
 
 ## Troubleshooting
 
+- **PowerShell says `running scripts is disabled on this system`:** Run `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser` once, then reload with `. $PROFILE`.
 - **I see ASCII text instead of an image on Windows:** Make sure you are running **Windows Terminal v1.22+** (not legacy `cmd.exe` / old conhost). Check with `wt --version` or Windows Terminal Settings -> About.
 - **I see `chafa` or `fastfetch` not found:** Confirm `chafa --version` and `fastfetch --version` work, or set `"chafa_path"` / `"fastfetch_path"` in `config.json`.
 - **The image looks slightly stretched:** Check what `python -m fastfetch_chafa --ff-dry-run` reports for `cell=...px`. Most fonts are `1:2` (e.g. `10x20`).
